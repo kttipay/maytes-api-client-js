@@ -38,6 +38,12 @@ export interface CheckoutCreated {
      */
     checkoutUrl: string;
     /**
+     * The Maytes refund screen for this checkout, for a popup in your own dashboard. Add `?refund=full` or `?refund=partial` to open on that step. Your staff sign in to the portal.
+     * @type {string}
+     * @memberof CheckoutCreated
+     */
+    refundUrl: string;
+    /**
      * 
      * @type {Date}
      * @memberof CheckoutCreated
@@ -52,6 +58,7 @@ export function instanceOfCheckoutCreated(value: object): value is CheckoutCreat
     if (!('checkoutUuid' in value) || value['checkoutUuid'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('checkoutUrl' in value) || value['checkoutUrl'] === undefined) return false;
+    if (!('refundUrl' in value) || value['refundUrl'] === undefined) return false;
     if (!('expiresAt' in value) || value['expiresAt'] === undefined) return false;
     return true;
 }
@@ -69,6 +76,7 @@ export function CheckoutCreatedFromJSONTyped(json: any, ignoreDiscriminator: boo
         'checkoutUuid': json['checkout_uuid'],
         'status': json['status'],
         'checkoutUrl': json['checkout_url'],
+        'refundUrl': json['refund_url'],
         'expiresAt': (json['expires_at'] == null ? null : new Date(json['expires_at'])),
     };
 }
@@ -87,6 +95,7 @@ export function CheckoutCreatedToJSONTyped(value?: CheckoutCreated | null, ignor
         'checkout_uuid': value['checkoutUuid'],
         'status': value['status'],
         'checkout_url': value['checkoutUrl'],
+        'refund_url': value['refundUrl'],
         'expires_at': value['expiresAt'] == null ? value['expiresAt'] : value['expiresAt'].toISOString(),
     };
 }

@@ -11,6 +11,7 @@ Name | Type
 `status` | string
 `transactionRef` | string
 `checkoutUrl` | string
+`refundUrl` | string
 `merchantExpiresAt` | Date
 `capturedAt` | Date
 `returnUrl` | string
@@ -36,6 +37,7 @@ const example = {
   "status": null,
   "transactionRef": null,
   "checkoutUrl": null,
+  "refundUrl": null,
   "merchantExpiresAt": null,
   "capturedAt": null,
   "returnUrl": null,

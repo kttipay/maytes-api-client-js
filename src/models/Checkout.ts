@@ -58,6 +58,12 @@ export interface Checkout {
      */
     checkoutUrl: string;
     /**
+     * The Maytes refund screen for this checkout, for a popup in your own dashboard. Add `?refund=full` or `?refund=partial` to open on that step. Your staff sign in to the portal.
+     * @type {string}
+     * @memberof Checkout
+     */
+    refundUrl: string;
+    /**
      * 
      * @type {Date}
      * @memberof Checkout
@@ -140,6 +146,7 @@ export function instanceOfCheckout(value: object): value is Checkout {
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('transactionRef' in value) || value['transactionRef'] === undefined) return false;
     if (!('checkoutUrl' in value) || value['checkoutUrl'] === undefined) return false;
+    if (!('refundUrl' in value) || value['refundUrl'] === undefined) return false;
     if (!('merchantExpiresAt' in value) || value['merchantExpiresAt'] === undefined) return false;
     if (!('capturedAt' in value) || value['capturedAt'] === undefined) return false;
     if (!('returnUrl' in value) || value['returnUrl'] === undefined) return false;
@@ -170,6 +177,7 @@ export function CheckoutFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'status': json['status'],
         'transactionRef': json['transaction_ref'],
         'checkoutUrl': json['checkout_url'],
+        'refundUrl': json['refund_url'],
         'merchantExpiresAt': (json['merchant_expires_at'] == null ? null : new Date(json['merchant_expires_at'])),
         'capturedAt': (json['captured_at'] == null ? null : new Date(json['captured_at'])),
         'returnUrl': json['return_url'],
@@ -201,6 +209,7 @@ export function CheckoutToJSONTyped(value?: Checkout | null, ignoreDiscriminator
         'status': value['status'],
         'transaction_ref': value['transactionRef'],
         'checkout_url': value['checkoutUrl'],
+        'refund_url': value['refundUrl'],
         'merchant_expires_at': value['merchantExpiresAt'] == null ? value['merchantExpiresAt'] : value['merchantExpiresAt'].toISOString(),
         'captured_at': value['capturedAt'] == null ? value['capturedAt'] : value['capturedAt'].toISOString(),
         'return_url': value['returnUrl'],

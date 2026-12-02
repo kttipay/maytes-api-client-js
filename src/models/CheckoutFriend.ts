@@ -34,11 +34,11 @@ export interface CheckoutFriend {
      */
     name: string;
     /**
-     * E.164, e.g. +61412345678
+     * Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name.
      * @type {string}
      * @memberof CheckoutFriend
      */
-    mobile: string;
+    mobile?: string | null;
     /**
      * 
      * @type {string}
@@ -64,7 +64,6 @@ export interface CheckoutFriend {
  */
 export function instanceOfCheckoutFriend(value: object): value is CheckoutFriend {
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('mobile' in value) || value['mobile'] === undefined) return false;
     return true;
 }
 
@@ -79,7 +78,7 @@ export function CheckoutFriendFromJSONTyped(json: any, ignoreDiscriminator: bool
     return {
         
         'name': json['name'],
-        'mobile': json['mobile'],
+        'mobile': json['mobile'] == null ? undefined : json['mobile'],
         'email': json['email'] == null ? undefined : json['email'],
         'amount': json['amount'] == null ? undefined : json['amount'],
         'items': json['items'] == null ? undefined : ((json['items'] as Array<any>).map(CheckoutFriendItemFromJSON)),

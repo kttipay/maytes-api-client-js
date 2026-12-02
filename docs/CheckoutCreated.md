@@ -9,6 +9,7 @@ Name | Type
 `checkoutUuid` | string
 `status` | string
 `checkoutUrl` | string
+`refundUrl` | string
 `expiresAt` | Date
 
 ## Example
@@ -21,6 +22,7 @@ const example = {
   "checkoutUuid": null,
   "status": null,
   "checkoutUrl": null,
+  "refundUrl": null,
   "expiresAt": null,
 } satisfies CheckoutCreated
 
