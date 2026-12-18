@@ -50,7 +50,8 @@ export interface CreateCheckout403Response {
  * @export
  */
 export const CreateCheckout403ResponseCodeEnum = {
-    ApiCheckoutsDisabled: 'api_checkouts_disabled'
+    ApiCheckoutsDisabled: 'api_checkouts_disabled',
+    SitesNotEnabled: 'sites_not_enabled'
 } as const;
 export type CreateCheckout403ResponseCodeEnum = typeof CreateCheckout403ResponseCodeEnum[keyof typeof CreateCheckout403ResponseCodeEnum];
 

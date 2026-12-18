@@ -20,6 +20,7 @@ Name | Type
 `customerData` | [CustomerData](CustomerData.md)
 `metadata` | { [key: string]: any; }
 `allocationModel` | string
+`siteReference` | string
 `friends` | [CheckoutFriends](CheckoutFriends.md)
 
 ## Example
@@ -43,6 +44,7 @@ const example = {
   "customerData": null,
   "metadata": null,
   "allocationModel": null,
+  "siteReference": null,
   "friends": null,
 } satisfies CreateCheckoutRequest
 

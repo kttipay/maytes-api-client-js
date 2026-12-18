@@ -109,6 +109,16 @@ import {
     HealthResponseToJSON,
 } from '../models/HealthResponse.js';
 import {
+    type ListCheckoutPaymentsResponse,
+    ListCheckoutPaymentsResponseFromJSON,
+    ListCheckoutPaymentsResponseToJSON,
+} from '../models/ListCheckoutPaymentsResponse.js';
+import {
+    type ListCheckoutRefundsResponse,
+    ListCheckoutRefundsResponseFromJSON,
+    ListCheckoutRefundsResponseToJSON,
+} from '../models/ListCheckoutRefundsResponse.js';
+import {
     type ListSettlementsResponse,
     ListSettlementsResponseFromJSON,
     ListSettlementsResponseToJSON,
@@ -133,6 +143,26 @@ import {
     RefundCheckout409ResponseFromJSON,
     RefundCheckout409ResponseToJSON,
 } from '../models/RefundCheckout409Response.js';
+import {
+    type RefundCheckoutPayment404Response,
+    RefundCheckoutPayment404ResponseFromJSON,
+    RefundCheckoutPayment404ResponseToJSON,
+} from '../models/RefundCheckoutPayment404Response.js';
+import {
+    type RefundCheckoutPayment422Response,
+    RefundCheckoutPayment422ResponseFromJSON,
+    RefundCheckoutPayment422ResponseToJSON,
+} from '../models/RefundCheckoutPayment422Response.js';
+import {
+    type RefundCheckoutPaymentRequest,
+    RefundCheckoutPaymentRequestFromJSON,
+    RefundCheckoutPaymentRequestToJSON,
+} from '../models/RefundCheckoutPaymentRequest.js';
+import {
+    type RefundCheckoutPaymentResponse,
+    RefundCheckoutPaymentResponseFromJSON,
+    RefundCheckoutPaymentResponseToJSON,
+} from '../models/RefundCheckoutPaymentResponse.js';
 
 export interface CancelCheckoutOperationRequest {
     checkoutUuid: string;
@@ -161,6 +191,14 @@ export interface GetSettlementRequest {
     uuid: string;
 }
 
+export interface ListCheckoutPaymentsRequest {
+    checkoutUuid: string;
+}
+
+export interface ListCheckoutRefundsRequest {
+    checkoutUuid: string;
+}
+
 export interface ListSettlementsRequest {
     offset?: any;
     limit?: any;
@@ -174,6 +212,12 @@ export interface ListSettlementsRequest {
 export interface RefundCheckoutRequest {
     checkoutUuid: string;
     createRefundRequest: CreateRefundRequest;
+}
+
+export interface RefundCheckoutPaymentOperationRequest {
+    checkoutUuid: string;
+    paymentUuid: string;
+    refundCheckoutPaymentRequest: RefundCheckoutPaymentRequest;
 }
 
 /**
@@ -349,6 +393,54 @@ export interface DefaultApiInterface {
     getSettlement(requestParameters: GetSettlementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSettlementResponse>;
 
     /**
+     * Creates request options for listCheckoutPayments without sending the request
+     * @param {string} checkoutUuid 
+     * @throws {RequiredError}
+     * @memberof DefaultApiInterface
+     */
+    listCheckoutPaymentsRequestOpts(requestParameters: ListCheckoutPaymentsRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Every authorised or captured payment of the checkout: the buyer\'s own payments and each mate\'s. Each carries the `uuid` to refund it by and its `refundable_amount`.
+     * @summary List a checkout\'s payments
+     * @param {string} checkoutUuid 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApiInterface
+     */
+    listCheckoutPaymentsRaw(requestParameters: ListCheckoutPaymentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentsResponse>>;
+
+    /**
+     * Every authorised or captured payment of the checkout: the buyer\'s own payments and each mate\'s. Each carries the `uuid` to refund it by and its `refundable_amount`.
+     * List a checkout\'s payments
+     */
+    listCheckoutPayments(requestParameters: ListCheckoutPaymentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentsResponse>;
+
+    /**
+     * Creates request options for listCheckoutRefunds without sending the request
+     * @param {string} checkoutUuid 
+     * @throws {RequiredError}
+     * @memberof DefaultApiInterface
+     */
+    listCheckoutRefundsRequestOpts(requestParameters: ListCheckoutRefundsRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Every refund of the checkout, newest first, however it was started.
+     * @summary List a checkout\'s refunds
+     * @param {string} checkoutUuid 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApiInterface
+     */
+    listCheckoutRefundsRaw(requestParameters: ListCheckoutRefundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutRefundsResponse>>;
+
+    /**
+     * Every refund of the checkout, newest first, however it was started.
+     * List a checkout\'s refunds
+     */
+    listCheckoutRefunds(requestParameters: ListCheckoutRefundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutRefundsResponse>;
+
+    /**
      * Creates request options for listSettlements without sending the request
      * @param {any} [offset] Pagination offset (default 0)
      * @param {any} [limit] Max records to return (default 50, max 200)
@@ -409,6 +501,34 @@ export interface DefaultApiInterface {
      * Refund a captured checkout
      */
     refundCheckout(requestParameters: RefundCheckoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+
+    /**
+     * Creates request options for refundCheckoutPayment without sending the request
+     * @param {string} checkoutUuid 
+     * @param {string} paymentUuid 
+     * @param {RefundCheckoutPaymentRequest} refundCheckoutPaymentRequest 
+     * @throws {RequiredError}
+     * @memberof DefaultApiInterface
+     */
+    refundCheckoutPaymentRequestOpts(requestParameters: RefundCheckoutPaymentOperationRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Refunds `amount` of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+     * @summary Refund one payment of a checkout
+     * @param {string} checkoutUuid 
+     * @param {string} paymentUuid 
+     * @param {RefundCheckoutPaymentRequest} refundCheckoutPaymentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DefaultApiInterface
+     */
+    refundCheckoutPaymentRaw(requestParameters: RefundCheckoutPaymentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RefundCheckoutPaymentResponse>>;
+
+    /**
+     * Refunds `amount` of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+     * Refund one payment of a checkout
+     */
+    refundCheckoutPayment(requestParameters: RefundCheckoutPaymentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefundCheckoutPaymentResponse>;
 
 }
 
@@ -793,6 +913,116 @@ export class DefaultApi extends runtime.BaseAPI implements DefaultApiInterface {
     }
 
     /**
+     * Creates request options for listCheckoutPayments without sending the request
+     */
+    async listCheckoutPaymentsRequestOpts(requestParameters: ListCheckoutPaymentsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['checkoutUuid'] == null) {
+            throw new runtime.RequiredError(
+                'checkoutUuid',
+                'Required parameter "checkoutUuid" was null or undefined when calling listCheckoutPayments().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/merchant/v1/checkouts/{checkoutUuid}/payments`;
+        urlPath = urlPath.replace('{checkoutUuid}', encodeURIComponent(String(requestParameters['checkoutUuid'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Every authorised or captured payment of the checkout: the buyer\'s own payments and each mate\'s. Each carries the `uuid` to refund it by and its `refundable_amount`.
+     * List a checkout\'s payments
+     */
+    async listCheckoutPaymentsRaw(requestParameters: ListCheckoutPaymentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentsResponse>> {
+        const requestOptions = await this.listCheckoutPaymentsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListCheckoutPaymentsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Every authorised or captured payment of the checkout: the buyer\'s own payments and each mate\'s. Each carries the `uuid` to refund it by and its `refundable_amount`.
+     * List a checkout\'s payments
+     */
+    async listCheckoutPayments(requestParameters: ListCheckoutPaymentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentsResponse> {
+        const response = await this.listCheckoutPaymentsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listCheckoutRefunds without sending the request
+     */
+    async listCheckoutRefundsRequestOpts(requestParameters: ListCheckoutRefundsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['checkoutUuid'] == null) {
+            throw new runtime.RequiredError(
+                'checkoutUuid',
+                'Required parameter "checkoutUuid" was null or undefined when calling listCheckoutRefunds().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/merchant/v1/checkouts/{checkoutUuid}/refunds`;
+        urlPath = urlPath.replace('{checkoutUuid}', encodeURIComponent(String(requestParameters['checkoutUuid'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Every refund of the checkout, newest first, however it was started.
+     * List a checkout\'s refunds
+     */
+    async listCheckoutRefundsRaw(requestParameters: ListCheckoutRefundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutRefundsResponse>> {
+        const requestOptions = await this.listCheckoutRefundsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListCheckoutRefundsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Every refund of the checkout, newest first, however it was started.
+     * List a checkout\'s refunds
+     */
+    async listCheckoutRefunds(requestParameters: ListCheckoutRefundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutRefundsResponse> {
+        const response = await this.listCheckoutRefundsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for listSettlements without sending the request
      */
     async listSettlementsRequestOpts(requestParameters: ListSettlementsRequest): Promise<runtime.RequestOpts> {
@@ -929,6 +1159,79 @@ export class DefaultApi extends runtime.BaseAPI implements DefaultApiInterface {
      */
     async refundCheckout(requestParameters: RefundCheckoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.refundCheckoutRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for refundCheckoutPayment without sending the request
+     */
+    async refundCheckoutPaymentRequestOpts(requestParameters: RefundCheckoutPaymentOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['checkoutUuid'] == null) {
+            throw new runtime.RequiredError(
+                'checkoutUuid',
+                'Required parameter "checkoutUuid" was null or undefined when calling refundCheckoutPayment().'
+            );
+        }
+
+        if (requestParameters['paymentUuid'] == null) {
+            throw new runtime.RequiredError(
+                'paymentUuid',
+                'Required parameter "paymentUuid" was null or undefined when calling refundCheckoutPayment().'
+            );
+        }
+
+        if (requestParameters['refundCheckoutPaymentRequest'] == null) {
+            throw new runtime.RequiredError(
+                'refundCheckoutPaymentRequest',
+                'Required parameter "refundCheckoutPaymentRequest" was null or undefined when calling refundCheckoutPayment().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds`;
+        urlPath = urlPath.replace('{checkoutUuid}', encodeURIComponent(String(requestParameters['checkoutUuid'])));
+        urlPath = urlPath.replace('{paymentUuid}', encodeURIComponent(String(requestParameters['paymentUuid'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RefundCheckoutPaymentRequestToJSON(requestParameters['refundCheckoutPaymentRequest']),
+        };
+    }
+
+    /**
+     * Refunds `amount` of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+     * Refund one payment of a checkout
+     */
+    async refundCheckoutPaymentRaw(requestParameters: RefundCheckoutPaymentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RefundCheckoutPaymentResponse>> {
+        const requestOptions = await this.refundCheckoutPaymentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RefundCheckoutPaymentResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Refunds `amount` of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+     * Refund one payment of a checkout
+     */
+    async refundCheckoutPayment(requestParameters: RefundCheckoutPaymentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefundCheckoutPaymentResponse> {
+        const response = await this.refundCheckoutPaymentRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
 }

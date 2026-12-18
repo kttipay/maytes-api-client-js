@@ -26,7 +26,7 @@ export interface CreateRefundRequest {
      */
     reason?: string;
     /**
-     * Idempotency key scoped to the merchant. Repeating the same value returns the existing refund.
+     * Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key.
      * @type {string}
      * @memberof CreateRefundRequest
      */

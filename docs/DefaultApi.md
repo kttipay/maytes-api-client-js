@@ -11,8 +11,11 @@ All URIs are relative to *http://localhost*
 | [**getHealth**](DefaultApi.md#gethealth) | **GET** /api/health | Health check |
 | [**getOAuthToken**](DefaultApi.md#getoauthtoken) | **POST** /oauth/token | Issue an access token |
 | [**getSettlement**](DefaultApi.md#getsettlement) | **GET** /api/merchant/v1/settlements/{uuid} | Get a settlement by UUID |
+| [**listCheckoutPayments**](DefaultApi.md#listcheckoutpayments) | **GET** /api/merchant/v1/checkouts/{checkoutUuid}/payments | List a checkout\&#39;s payments |
+| [**listCheckoutRefunds**](DefaultApi.md#listcheckoutrefunds) | **GET** /api/merchant/v1/checkouts/{checkoutUuid}/refunds | List a checkout\&#39;s refunds |
 | [**listSettlements**](DefaultApi.md#listsettlements) | **GET** /api/merchant/v1/settlements | List settlements for this merchant |
 | [**refundCheckout**](DefaultApi.md#refundcheckout) | **POST** /api/merchant/v1/checkouts/{checkoutUuid}/refund | Refund a captured checkout |
+| [**refundCheckoutPayment**](DefaultApi.md#refundcheckoutpaymentoperation) | **POST** /api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds | Refund one payment of a checkout |
 
 
 
@@ -511,6 +514,152 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## listCheckoutPayments
+
+> ListCheckoutPaymentsResponse listCheckoutPayments(checkoutUuid)
+
+List a checkout\&#39;s payments
+
+Every authorised or captured payment of the checkout: the buyer\&#39;s own payments and each mate\&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DefaultApi,
+} from '@maytes/api-client-ts';
+import type { ListCheckoutPaymentsRequest } from '@maytes/api-client-ts';
+
+async function example() {
+  console.log("🚀 Testing @maytes/api-client-ts SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DefaultApi(config);
+
+  const body = {
+    // string
+    checkoutUuid: checkoutUuid_example,
+  } satisfies ListCheckoutPaymentsRequest;
+
+  try {
+    const data = await api.listCheckoutPayments(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **checkoutUuid** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**ListCheckoutPaymentsResponse**](ListCheckoutPaymentsResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listCheckoutRefunds
+
+> ListCheckoutRefundsResponse listCheckoutRefunds(checkoutUuid)
+
+List a checkout\&#39;s refunds
+
+Every refund of the checkout, newest first, however it was started.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DefaultApi,
+} from '@maytes/api-client-ts';
+import type { ListCheckoutRefundsRequest } from '@maytes/api-client-ts';
+
+async function example() {
+  console.log("🚀 Testing @maytes/api-client-ts SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DefaultApi(config);
+
+  const body = {
+    // string
+    checkoutUuid: checkoutUuid_example,
+  } satisfies ListCheckoutRefundsRequest;
+
+  try {
+    const data = await api.listCheckoutRefunds(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **checkoutUuid** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**ListCheckoutRefundsResponse**](ListCheckoutRefundsResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## listSettlements
 
 > ListSettlementsResponse listSettlements(offset, limit, sortDir, sortBy, createdBefore, createdAfter, status)
@@ -675,6 +824,87 @@ example().catch(console.error);
 | **402** |  |  -  |
 | **404** |  |  -  |
 | **409** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## refundCheckoutPayment
+
+> RefundCheckoutPaymentResponse refundCheckoutPayment(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest)
+
+Refund one payment of a checkout
+
+Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DefaultApi,
+} from '@maytes/api-client-ts';
+import type { RefundCheckoutPaymentOperationRequest } from '@maytes/api-client-ts';
+
+async function example() {
+  console.log("🚀 Testing @maytes/api-client-ts SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DefaultApi(config);
+
+  const body = {
+    // string
+    checkoutUuid: checkoutUuid_example,
+    // string
+    paymentUuid: paymentUuid_example,
+    // RefundCheckoutPaymentRequest
+    refundCheckoutPaymentRequest: ...,
+  } satisfies RefundCheckoutPaymentOperationRequest;
+
+  try {
+    const data = await api.refundCheckoutPayment(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **checkoutUuid** | `string` |  | [Defaults to `undefined`] |
+| **paymentUuid** | `string` |  | [Defaults to `undefined`] |
+| **refundCheckoutPaymentRequest** | [RefundCheckoutPaymentRequest](RefundCheckoutPaymentRequest.md) |  | |
+
+### Return type
+
+[**RefundCheckoutPaymentResponse**](RefundCheckoutPaymentResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+| **409** |  |  -  |
+| **422** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

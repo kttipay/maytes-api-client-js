@@ -51,6 +51,7 @@ export interface RefundCheckout409Response {
  */
 export const RefundCheckout409ResponseCodeEnum = {
     NotRefundable: 'not_refundable',
+    RefundInProgress: 'refund_in_progress',
     PaymentHasChargeback: 'payment_has_chargeback'
 } as const;
 export type RefundCheckout409ResponseCodeEnum = typeof RefundCheckout409ResponseCodeEnum[keyof typeof RefundCheckout409ResponseCodeEnum];

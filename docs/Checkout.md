@@ -18,6 +18,7 @@ Name | Type
 `cancelUrl` | string
 `amount` | number
 `currency` | string
+`site` | [CheckoutSite](CheckoutSite.md)
 `serviceFee` | [Fee](Fee.md)
 `refundedAmount` | number
 `remainingAmount` | number
@@ -44,6 +45,7 @@ const example = {
   "cancelUrl": null,
   "amount": null,
   "currency": null,
+  "site": null,
   "serviceFee": null,
   "refundedAmount": null,
   "remainingAmount": null,

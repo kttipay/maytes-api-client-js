@@ -147,6 +147,12 @@ export interface CreateCheckoutRequest {
      */
     allocationModel?: CreateCheckoutRequestAllocationModelEnum | null;
     /**
+     * Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+     * @type {string}
+     * @memberof CreateCheckoutRequest
+     */
+    siteReference?: string | null;
+    /**
      * Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it.
      * @type {CheckoutFriends}
      * @memberof CreateCheckoutRequest
@@ -201,6 +207,7 @@ export function CreateCheckoutRequestFromJSONTyped(json: any, ignoreDiscriminato
         'customerData': json['customer_data'] == null ? undefined : CustomerDataFromJSON(json['customer_data']),
         'metadata': json['metadata'] == null ? undefined : json['metadata'],
         'allocationModel': json['allocation_model'] == null ? undefined : json['allocation_model'],
+        'siteReference': json['site_reference'] == null ? undefined : json['site_reference'],
         'friends': json['friends'] == null ? undefined : CheckoutFriendsFromJSON(json['friends']),
     };
 }
@@ -230,6 +237,7 @@ export function CreateCheckoutRequestToJSONTyped(value?: CreateCheckoutRequest |
         'customer_data': CustomerDataToJSON(value['customerData']),
         'metadata': value['metadata'],
         'allocation_model': value['allocationModel'],
+        'site_reference': value['siteReference'],
         'friends': CheckoutFriendsToJSON(value['friends']),
     };
 }

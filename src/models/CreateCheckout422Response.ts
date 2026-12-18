@@ -54,6 +54,9 @@ export const CreateCheckout422ResponseCodeEnum = {
     InvalidFriends: 'invalid_friends',
     AmountBelowMinimum: 'amount_below_minimum',
     InvalidAmountArithmetic: 'invalid_amount_arithmetic',
+    SiteNotFound: 'site_not_found',
+    SiteArchived: 'site_archived',
+    SiteRequired: 'site_required',
     CurrencyNotSupported: 'currency_not_supported',
     MerchantCurrencyMismatch: 'merchant_currency_mismatch',
     MerchantNotConfigured: 'merchant_not_configured'

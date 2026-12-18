@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { CheckoutSite } from './CheckoutSite.js';
+import {
+    CheckoutSiteFromJSON,
+    CheckoutSiteFromJSONTyped,
+    CheckoutSiteToJSON,
+    CheckoutSiteToJSONTyped,
+} from './CheckoutSite.js';
 import type { Fee } from './Fee.js';
 import {
     FeeFromJSON,
@@ -100,6 +107,12 @@ export interface Checkout {
      */
     currency: string;
     /**
+     * The site this checkout is for, or null when it names none.
+     * @type {CheckoutSite}
+     * @memberof Checkout
+     */
+    site: CheckoutSite | null;
+    /**
      * 
      * @type {Fee}
      * @memberof Checkout
@@ -153,6 +166,7 @@ export function instanceOfCheckout(value: object): value is Checkout {
     if (!('cancelUrl' in value) || value['cancelUrl'] === undefined) return false;
     if (!('amount' in value) || value['amount'] === undefined) return false;
     if (!('currency' in value) || value['currency'] === undefined) return false;
+    if (!('site' in value) || value['site'] === undefined) return false;
     if (!('serviceFee' in value) || value['serviceFee'] === undefined) return false;
     if (!('refundedAmount' in value) || value['refundedAmount'] === undefined) return false;
     if (!('remainingAmount' in value) || value['remainingAmount'] === undefined) return false;
@@ -184,6 +198,7 @@ export function CheckoutFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'cancelUrl': json['cancel_url'],
         'amount': json['amount'],
         'currency': json['currency'],
+        'site': CheckoutSiteFromJSON(json['site']),
         'serviceFee': FeeFromJSON(json['service_fee']),
         'refundedAmount': json['refunded_amount'],
         'remainingAmount': json['remaining_amount'],
@@ -216,6 +231,7 @@ export function CheckoutToJSONTyped(value?: Checkout | null, ignoreDiscriminator
         'cancel_url': value['cancelUrl'],
         'amount': value['amount'],
         'currency': value['currency'],
+        'site': CheckoutSiteToJSON(value['site']),
         'service_fee': FeeToJSON(value['serviceFee']),
         'refunded_amount': value['refundedAmount'],
         'remaining_amount': value['remainingAmount'],
