@@ -7,6 +7,7 @@ docs/CancelCheckoutRequest.md
 docs/CancelCheckoutResponse.md
 docs/CaptureCheckout409Response.md
 docs/CaptureCheckout422Response.md
+docs/CaptureCheckout503Response.md
 docs/CaptureCheckoutRequest.md
 docs/CaptureCheckoutResponse.md
 docs/Checkout.md
@@ -79,6 +80,7 @@ src/models/CancelCheckoutRequest.ts
 src/models/CancelCheckoutResponse.ts
 src/models/CaptureCheckout409Response.ts
 src/models/CaptureCheckout422Response.ts
+src/models/CaptureCheckout503Response.ts
 src/models/CaptureCheckoutRequest.ts
 src/models/CaptureCheckoutResponse.ts
 src/models/Checkout.ts

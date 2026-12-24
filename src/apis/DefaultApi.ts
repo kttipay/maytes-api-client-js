@@ -39,6 +39,11 @@ import {
     CaptureCheckout422ResponseToJSON,
 } from '../models/CaptureCheckout422Response.js';
 import {
+    type CaptureCheckout503Response,
+    CaptureCheckout503ResponseFromJSON,
+    CaptureCheckout503ResponseToJSON,
+} from '../models/CaptureCheckout503Response.js';
+import {
     type CaptureCheckoutRequest,
     CaptureCheckoutRequestFromJSON,
     CaptureCheckoutRequestToJSON,
